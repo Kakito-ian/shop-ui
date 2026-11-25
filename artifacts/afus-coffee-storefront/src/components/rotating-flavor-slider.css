@@ -1,0 +1,330 @@
+.rfs-track {
+  position: relative;
+  width: 100%;
+}
+
+.rfs-root {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+  container-type: size;
+  color: #fffaf0;
+  outline: none;
+  user-select: none;
+  isolation: isolate;
+  touch-action: pan-y;
+  transition: background-color 180ms linear;
+}
+
+.rfs-root:focus-visible {
+  box-shadow: inset 0 0 0 2px #fffaf0;
+}
+
+.rfs-stage {
+  position: absolute;
+  inset: 0;
+  --u: min(1cqw, 1.7cqh);
+}
+
+.rfs-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 20, 15, .16), transparent 48%, rgba(12, 20, 15, .12));
+  pointer-events: none;
+}
+
+.rfs-origin {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--u) * 3.1);
+  left: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font: 500 9px/1.6 var(--font-mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .2);
+}
+
+.rfs-origin strong {
+  border: 1px solid rgba(255, 250, 240, .46);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font: inherit;
+}
+
+.rfs-copy {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(var(--u) * 7.2);
+  transform: translateX(-50%);
+  width: min(86%, 780px);
+  display: grid;
+  text-align: center;
+  text-shadow: 0 2px 20px rgba(13, 23, 17, .2);
+}
+
+.rfs-copy-item {
+  grid-area: 1 / 1;
+}
+
+.rfs-eyebrow {
+  display: block;
+  margin-bottom: 13px;
+  font: 500 9px/1.5 var(--font-mono);
+  letter-spacing: .16em;
+  opacity: .83;
+}
+
+.rfs-title {
+  margin: 0;
+  font: 500 clamp(38px, 5.4vw, 78px)/.96 var(--font-serif);
+  letter-spacing: -.06em;
+}
+
+.rfs-description {
+  max-width: 520px;
+  margin: 16px auto 0;
+  font: 400 clamp(13px, 1.15vw, 16px)/1.65 var(--font-sans);
+  opacity: .91;
+}
+
+.rfs-wheel-position {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--u) * .5);
+  width: 0;
+  height: 0;
+}
+
+.rfs-wheel {
+  position: absolute;
+  left: calc(var(--u) * -30);
+  top: calc(var(--u) * -30);
+  width: calc(var(--u) * 60);
+  height: calc(var(--u) * 60);
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(247, 238, 220, .18);
+  box-shadow: 0 calc(var(--u) * -.6) calc(var(--u) * 3) rgba(0, 0, 0, .26);
+}
+
+.rfs-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border-radius: 50%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.rfs-ring {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--u) * -42);
+  top: calc(var(--u) * -42);
+  width: calc(var(--u) * 84);
+  height: calc(var(--u) * 84);
+  overflow: visible;
+  color: #fffaf0;
+}
+
+.rfs-ring-label {
+  fill: currentColor;
+  font: 500 4.3px var(--font-mono);
+  letter-spacing: .1em;
+  cursor: pointer;
+  pointer-events: visiblePainted;
+  transition: fill .18s ease;
+}
+
+.rfs-ring-label:hover,
+.rfs-ring-label.is-active {
+  fill: #fff;
+}
+
+.rfs-ring-label:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-thickness: .55px;
+  text-underline-offset: 1px;
+}
+
+.rfs-dot {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.rfs-nav {
+  position: absolute;
+  z-index: 3;
+  bottom: max(22px, env(safe-area-inset-bottom, 12px));
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 250, 240, .52);
+  border-radius: 50%;
+  padding: 0;
+  color: inherit;
+  background: rgba(255, 250, 240, .12);
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.rfs-nav:hover {
+  color: #253c32;
+  background: #fffaf0;
+  transform: translateY(-2px);
+}
+
+.rfs-nav:focus-visible {
+  outline: 2px solid #fffaf0;
+  outline-offset: 3px;
+}
+
+.rfs-nav-prev {
+  left: max(24px, env(safe-area-inset-left, 12px));
+}
+
+.rfs-nav-next {
+  right: max(24px, env(safe-area-inset-right, 12px));
+}
+
+.rfs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .rfs-stage {
+    --u: min(1.1cqw, 1.5cqh);
+  }
+
+  .rfs-copy {
+    top: calc(var(--u) * 7);
+    width: min(90%, 690px);
+  }
+
+  .rfs-title {
+    font-size: clamp(32px, 5.8vw, 62px);
+  }
+
+  .rfs-wheel-position {
+    top: calc(100% + var(--u) * 1.4);
+  }
+
+  .rfs-ring-label {
+    font-size: 4.8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rfs-stage {
+    --u: min(1.25cqw, 1.2cqh);
+  }
+
+  .rfs-origin {
+    top: max(22px, calc(env(safe-area-inset-top, 0px) + 12px));
+    left: 18px;
+    right: 18px;
+    font-size: 8px;
+  }
+
+  .rfs-origin strong {
+    padding: 6px 8px;
+  }
+
+  .rfs-copy {
+    top: max(76px, calc(env(safe-area-inset-top, 0px) + 64px));
+    width: 88%;
+  }
+
+  .rfs-title {
+    font-size: clamp(31px, 9vw, 54px);
+  }
+
+  .rfs-description {
+    max-width: 330px;
+    margin-top: 11px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .rfs-wheel-position {
+    top: calc(100% + var(--u) * 1.4);
+  }
+
+  .rfs-ring-label {
+    font-size: 5px;
+    letter-spacing: .12em;
+  }
+
+  .rfs-nav {
+    bottom: max(18px, env(safe-area-inset-bottom, 12px));
+    width: 48px;
+    height: 48px;
+  }
+
+  .rfs-nav-prev {
+    left: max(12px, env(safe-area-inset-left, 12px));
+  }
+
+  .rfs-nav-next {
+    right: max(12px, env(safe-area-inset-right, 12px));
+  }
+}
+
+@media (max-width: 380px) {
+  .rfs-title {
+    font-size: 30px;
+  }
+
+  .rfs-description {
+    max-width: 290px;
+    font-size: 11px;
+  }
+
+  .rfs-origin {
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 500px) {
+  .rfs-stage {
+    --u: min(1cqw, 2cqh);
+  }
+
+  .rfs-copy {
+    top: calc(var(--u) * 5);
+  }
+
+  .rfs-title {
+    font-size: clamp(28px, 4.5vw, 48px);
+  }
+
+  .rfs-description {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rfs-root,
+  .rfs-nav,
+  .rfs-ring-label {
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -4,7 +4,8 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, Coffee, Leaf, Menu, Minus, Plus, ShoppingBag, X } from 'lucide-react';
+import RotatingFlavorSlider, { type FlavorSlide } from '@/components/rotating-flavor-slider';
+import { ArrowDown, ArrowRight, Check, Coffee, Leaf, Menu, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import {
   Route,
   Switch,
@@ -14,23 +15,50 @@ import {
 
 const queryClient = new QueryClient();
 
+const flavorSlides: FlavorSlide[] = [
+  {
+    name: 'Citrus + Jasmine',
+    title: 'Citrus & Jasmine',
+    description: 'A sunlit cup: bergamot, white peach and jasmine tea, with a delicate sweetness that lingers.',
+    image: '/coffee-ritual.jpg',
+    alt: 'Pour-over coffee and a cup surrounded by coffee beans and jasmine',
+    color: '#415343',
+    origin: 'Yirgacheffe · Ethiopia',
+    badge: 'SAMPLE PROFILE · 01',
+  },
+  {
+    name: 'Caramel + Toffee',
+    title: 'Caramel & Toffee',
+    description: 'Comfort with a little lift. Golden caramel, ripe apricot and a soft, honeyed finish.',
+    image: '/coffee-ritual.jpg',
+    alt: 'A slow-brewed coffee in warm afternoon light',
+    color: '#78513b',
+    origin: 'Yirgacheffe · Ethiopia',
+    badge: 'SAMPLE PROFILE · 02',
+  },
+  {
+    name: 'Berry + Cacao',
+    title: 'Berry & Dark Chocolate',
+    description: 'Wild blueberry meets cocoa nib. A fuller, slower-sipping cup with a clean, generous finish.',
+    image: '/coffee-ritual.jpg',
+    alt: 'Fresh coffee prepared for a slow tasting',
+    color: '#564653',
+    origin: 'Yirgacheffe · Ethiopia',
+    badge: 'SAMPLE PROFILE · 03',
+  },
+];
+
 function Home() {
   const [weight, setWeight] = useState('250g');
   const [grind, setGrind] = useState('Whole Bean');
   const [cart, setCart] = useState<{ id: number; weight: string; grind: string; qty: number; price: number }[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [notice, setNotice] = useState('');
-  const [selectedFlavor, setSelectedFlavor] = useState(0);
   const [mobileMenu, setMobileMenu] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const weights = ['250g', '500g', '1kg'];
   const grinds = ['Whole Bean', 'Coarse', 'Filter', 'Fine', 'Espresso'];
   const prices: Record<string, number> = { '250g': 18, '500g': 32, '1kg': 58 };
-  const flavors = [
-    { title: 'Citrus & Jasmine', short: '01 / BRIGHT + FLORAL', copy: 'A sunlit cup: bergamot, white peach and jasmine tea, with a delicate sweetness that lingers.', color: 'citrus', notes: ['Bergamot', 'White peach', 'Jasmine'] },
-    { title: 'Caramel & Toffee', short: '02 / ROUND + SWEET', copy: 'Comfort with a little lift. Golden caramel, ripe apricot and a soft, honeyed finish.', color: 'caramel', notes: ['Caramel', 'Apricot', 'Honey'] },
-    { title: 'Berry & Dark Chocolate', short: '03 / JUICY + DEEP', copy: 'Wild blueberry meets cocoa nib. A fuller, slower-sipping cup with a clean, generous finish.', color: 'berry', notes: ['Blueberry', 'Cocoa nib', 'Plum'] },
-  ];
   const itemCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const subtotal = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
   const money = (value: number) => `$${value.toFixed(2)}`;
@@ -74,7 +102,6 @@ function Home() {
     window.addEventListener('keydown', onKey);
     return () => { document.body.style.overflow = before; window.removeEventListener('keydown', onKey); };
   }, [cartOpen]);
-  const currentFlavor = flavors[selectedFlavor];
   const cartLabel = useMemo(() => itemCount === 1 ? '1 item' : `${itemCount} items`, [itemCount]);
 
   return (
@@ -169,34 +196,7 @@ function Home() {
         </div>
       </section>
 
-      <section className={`flavour-section flavour-${currentFlavor.color}`} id="flavour" aria-labelledby="flavour-title">
-        <div className="flavour-topline"><span className="eyebrow">THREE WAYS TO MEET THE CUP</span><span className="flavour-count">0{selectedFlavor + 1} <i /> 03</span></div>
-        <div className="flavour-content">
-          <div className="flavour-text">
-            <span className="flavour-short">{currentFlavor.short}</span>
-            <h2 id="flavour-title">{currentFlavor.title}</h2>
-            <p>{currentFlavor.copy}</p>
-            <div className="flavour-notes" aria-label="Tasting notes">{currentFlavor.notes.map((note) => <span key={note}><i />{note}</span>)}</div>
-            <div className="flavour-controls">
-              <button onClick={() => setSelectedFlavor((selectedFlavor + 2) % 3)} aria-label="Previous tasting profile" data-testid="button-flavor-previous"><ArrowLeft size={18} /></button>
-              <div className="flavour-dots" role="group" aria-label="Choose a tasting profile">{flavors.map((flavor, index) => <button key={flavor.color} className={index === selectedFlavor ? 'active' : ''} onClick={() => setSelectedFlavor(index)} aria-label={`Show ${flavor.title}`} aria-pressed={index === selectedFlavor} data-testid={`button-flavor-${flavor.color}`} />)}</div>
-              <button onClick={() => setSelectedFlavor((selectedFlavor + 1) % 3)} aria-label="Next tasting profile" data-testid="button-flavor-next"><ArrowRight size={18} /></button>
-            </div>
-          </div>
-          <div className="flavour-art">
-            <div className="flavour-art-circle"><img src="/coffee-ritual.jpg" alt="Overhead pour-over coffee ritual with ceramic cup, coffee beans and jasmine" loading="eager" /></div>
-            <svg className="flavour-wheel-ring" viewBox="-100 -100 200 200" role="group" aria-label="Choose a tasting profile">
-              <defs><path id="afus-flavour-ring-path" d="M -90 0 A 90 90 0 1 1 90 0 A 90 90 0 1 1 -90 0" /></defs>
-              <circle r="90" fill="none" stroke="currentColor" strokeOpacity=".18" strokeWidth=".4" aria-hidden="true" />
-              {flavors.map((flavor, index) => <text key={flavor.color} className={`flavour-wheel-option ${index === selectedFlavor ? 'is-active' : ''}`} textAnchor="middle" role="button" tabIndex={0} aria-label={`Show ${flavor.title}`} aria-pressed={index === selectedFlavor} onClick={() => setSelectedFlavor(index)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedFlavor(index); } }} data-testid={`button-flavor-ring-${flavor.color}`}><textPath href="#afus-flavour-ring-path" startOffset={`${8 + index * 32}%`}>{flavor.title.toUpperCase()}</textPath></text>)}
-            </svg>
-            <div className="flavour-score"><span>YOUR CUP,<br />YOUR WAY</span><strong>01—03</strong></div>
-            <span className="flavour-orbit-label">FOLLOW THE FLAVOUR</span>
-            <span className="sr-only" aria-live="polite">{currentFlavor.title} tasting profile selected</span>
-          </div>
-        </div>
-        <div className="flavour-bottomline"><span>FIND YOUR EVERYDAY FAVOURITE</span><span>SCROLL TO EXPLORE <ChevronDown size={14} /></span></div>
-      </section>
+      <RotatingFlavorSlider id="flavour" slides={flavorSlides} className="afus-flavor-slider" />
 
       <section className="ritual-section">
         <div className="ritual-image"><img src="/coffee-ritual.jpg" alt="A slow pour-over coffee being prepared beside a cup and tasting notes" loading="eager" /></div>
