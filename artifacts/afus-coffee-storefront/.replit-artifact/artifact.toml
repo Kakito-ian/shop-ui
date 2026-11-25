@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Afus Coffee"
+description = "A product showcase and online storefront prototype for Afus Coffee, featuring an origin-led coffee hero, roast and grind selections, cart interactions, and a tasting-notes experience."
+version = "1.0.0"
+id = "artifacts/afus-coffee-storefront"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26267
+
+[services.development]
+run = "pnpm --filter @workspace/afus-coffee-storefront run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/afus-coffee-storefront", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/afus-coffee-storefront/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26267"
+BASE_PATH = "/"
