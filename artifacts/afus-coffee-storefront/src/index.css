@@ -312,25 +312,67 @@ html { scroll-behavior: smooth; }
 body { margin: 0; overflow-x: hidden; }
 ::selection { background: rgba(255, 255, 255, .3); }
 
-/* ---------- Hero: rotating product slider as the hero ---------- */
+/* ---------- Hero: white split-screen semicircular wheel ---------- */
 .cc-hero {
-  color: #f4f1ea;
+  color: #0e3d29;
+}
+/* White page background overrides the slider's per-slide dark colors. */
+.cc-hero .rfs-root {
+  background-color: #ffffff !important;
+}
+.cc-hero .rfs-shade {
+  display: none;
 }
 .cc-hero .rfs-title {
   font-family: 'Oswald', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
+  color: #0e3d29;
 }
-.cc-hero .rfs-eyebrow,
+.cc-hero .rfs-eyebrow {
+  font-family: 'Mina', sans-serif;
+  color: #1a4d2e;
+  opacity: 0.8;
+}
 .cc-hero .rfs-description {
   font-family: 'Mina', sans-serif;
+  color: #3a4a42;
+}
+.cc-hero .rfs-tagline {
+  font-family: 'Oswald', sans-serif;
+  color: #0e3d29;
+}
+.cc-hero .rfs-copy-item {
+  text-shadow: none;
+}
+/* Ring text and CTA restyled for the light hero. */
+.cc-hero .rfs-ring-text-path {
+  fill: #0e3d29;
+  stroke: rgba(14, 61, 41, .12);
+  stroke-width: .6;
+}
+.cc-hero .rfs-cta {
+  background: #0e3d29;
+  color: #f4f1ea;
+  box-shadow: 0 12px 30px rgba(14, 61, 41, .22);
+}
+.cc-hero .rfs-cta:hover {
+  background: #1a4d2e;
+  color: #f4f1ea;
+}
+.cc-hero .rfs-nav {
+  border-color: rgba(14, 61, 41, .25);
+  background: rgba(244, 241, 234, .5);
+  color: #0e3d29;
+}
+.cc-hero .rfs-nav:hover {
+  color: #f4f1ea;
+  background: #0e3d29;
 }
 
-/* Split editorial layout: vertical rail | left copy panel | right visual stage.
-   The reference design parks the wheel half below the fold, but this layout
-   gives the product its own stage on the right. cqh keeps sizing correct on
-   mobile where --u collapses to a width-based unit. */
+/* Semicircular wheel: a full circle whose right half is clipped at the
+   viewport edge, leaving the left-facing curved boundary visible. */
 .cc-hero .rfs-rail,
 .cc-hero .rfs-copy,
 .cc-hero .rfs-wheel-position {
@@ -341,19 +383,31 @@ body { margin: 0; overflow-x: hidden; }
   bottom: auto;
   transform: none;
 }
+.cc-hero .rfs-bg { display: none; }
+
+/* Brandmark in the top-left corner of the hero. */
+.cc-hero-brandmark {
+  position: absolute;
+  top: max(1.5rem, env(safe-area-inset-top, 12px));
+  left: max(1.75rem, env(safe-area-inset-left, 12px));
+  z-index: 25;
+  display: block;
+}
+.cc-hero-brandmark-img {
+  height: clamp(28px, 4vh, 44px);
+  width: auto;
+  object-fit: contain;
+}
+
 @media (min-width: 1024px) {
   .cc-hero .rfs-stage {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
     align-items: center;
     column-gap: clamp(1.5rem, 4vw, 5rem);
     padding: 0 clamp(2rem, 6vw, 7rem);
   }
-  /* Vertical rail removed on desktop — the split copy/visual composition
-     carries the navigation on its own. Rail still shows on mobile. */
-  .cc-hero .rfs-rail {
-    display: none;
-  }
+  .cc-hero .rfs-rail { display: none; }
   .cc-hero .rfs-copy {
     grid-column: 1;
     grid-row: 1;
@@ -361,23 +415,43 @@ body { margin: 0; overflow-x: hidden; }
     width: min(100%, 34rem);
     text-align: left;
   }
+  .cc-hero .rfs-copy-item {
+    align-items: flex-start;
+  }
+  /* Semicircle on the right: wheel sized to overflow the right edge so
+     only the left arc is visible. */
   .cc-hero .rfs-wheel-position {
     grid-column: 2;
     grid-row: 1;
-    justify-self: center;
+    justify-self: end;
     align-self: center;
     width: 0;
     height: 0;
-    /* Wheel capped at 648px — scales with --u on smaller desktop widths. */
-    --wheel-size: min(calc(var(--u) * 46), 648px);
+    --wheel-size: min(82vh, 760px);
     --wheel-half: calc(var(--wheel-size) / 2);
   }
+  /* Shift the wheel so its center sits at the right viewport edge. */
+  .cc-hero .rfs-wheel {
+    left: calc(var(--wheel-half) * -1);
+    top: calc(var(--wheel-half) * -1);
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .cc-hero .rfs-wheel-clip {
+    left: calc(var(--wheel-half) * -1);
+    top: calc(var(--wheel-half) * -1);
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+  }
 }
+
 @media (max-width: 1023px) {
   .cc-hero .rfs-stage {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 0.95fr) minmax(0, 1.05fr);
     align-items: center;
     padding: 0 1.25rem;
   }
@@ -388,7 +462,7 @@ body { margin: 0; overflow-x: hidden; }
     align-self: center;
     width: min(100%, 34rem);
     margin: 0 auto;
-    padding-top: 0;
+    padding-top: 4rem;
     text-align: center;
   }
   .cc-hero .rfs-copy-item {
@@ -396,36 +470,31 @@ body { margin: 0; overflow-x: hidden; }
     flex-direction: column;
     align-items: center;
   }
-  .cc-hero .rfs-copy-item .rfs-title,
-  .cc-hero .rfs-copy-item .rfs-description,
-  .cc-hero .rfs-copy-item .rfs-tagline {
-    text-align: center;
-  }
-  /* Rail removed on mobile too — navigation lives in the navbar and the
-     swipe/keyboard controls. Disc owns the bottom of the screen. */
-  .cc-hero .rfs-rail {
-    display: none;
-  }
-  /* Disc anchors to the bottom edge of its row so roughly its lower half
-     sits at/below the screen bottom — words stay up top, product peeks up
-     from below like the original half-below-fold treatment. */
+  .cc-hero .rfs-rail { display: none; }
+  /* Mobile: full circle centered, peeking from bottom — simpler, stable. */
   .cc-hero .rfs-wheel-position {
     grid-column: 1;
     grid-row: 2;
     justify-self: center;
-    align-self: end;
+    align-self: center;
     width: 0;
     height: 0;
-    --u: min(2.05cqw, 8cqh);
+    --u: min(2.6cqw, 9cqh);
+    --wheel-size: calc(var(--u) * 46);
+    --wheel-half: calc(var(--wheel-size) / 2);
   }
-}
-/* --wheel-size/--wheel-half are set on .rfs-wheel-position for desktop
-   (capped at 648px); mobile falls back to the --u proportional size. */
-.cc-hero .rfs-wheel {
-  left: calc(var(--wheel-half, calc(var(--u) * 23)) * -1);
-  top: calc(var(--wheel-half, calc(var(--u) * 23)) * -1);
-  width: var(--wheel-size, calc(var(--u) * 46));
-  height: var(--wheel-size, calc(var(--u) * 46));
+  .cc-hero .rfs-wheel {
+    left: calc(var(--wheel-half) * -1);
+    top: calc(var(--wheel-half) * -1);
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+  }
+  .cc-hero .rfs-wheel-clip {
+    left: calc(var(--wheel-half) * -1);
+    top: calc(var(--wheel-half) * -1);
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+  }
 }
 
 /* Giant display word + watermark behind the slider copy */
@@ -501,7 +570,7 @@ body { margin: 0; overflow-x: hidden; }
 .cc-scroll-cue {
   position: absolute;
   left: 50%;
-  bottom: max(5.25rem, calc(env(safe-area-inset-bottom, 12px) + 76px));
+  bottom: max(2rem, calc(env(safe-area-inset-bottom, 12px) + 24px));
   transform: translateX(-50%);
   z-index: 20;
   display: flex;
@@ -509,10 +578,10 @@ body { margin: 0; overflow-x: hidden; }
   gap: 0.55rem;
   padding: 0.55rem 1rem;
   border-radius: 9999px;
-  border: 1px solid rgba(244, 241, 234, .28);
-  background: rgba(14, 61, 41, .35);
+  border: 1px solid rgba(14, 61, 41, .18);
+  background: rgba(244, 241, 234, .6);
   backdrop-filter: blur(6px);
-  color: #f4f1ea;
+  color: #0e3d29;
   opacity: max(0, calc(1 - var(--rfs-p, 0) * 5));
   translate: 0 calc(var(--rfs-p, 0) * -8px);
   pointer-events: none;

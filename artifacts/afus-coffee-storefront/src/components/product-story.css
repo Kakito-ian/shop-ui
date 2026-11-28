@@ -1,0 +1,194 @@
+/* Product Story — two connected scroll chapters with a flowing coffee stream. */
+.ps-story {
+  background: #f4f1ea;
+  position: relative;
+}
+
+.ps-chapter {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 0;
+}
+
+.ps-stage {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Reversed layout for chapter two — stream left, copy right. */
+.ps-stage-reversed {
+  /* Same grid; the content order is swapped in JSX. */
+}
+
+/* Product packet */
+.ps-packet {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.ps-packet-img {
+  width: min(90%, 420px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 40px rgba(14, 61, 41, 0.25));
+  z-index: 2;
+  position: relative;
+}
+.ps-packet-shadow {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 24px;
+  background: radial-gradient(ellipse, rgba(14, 61, 41, 0.2) 0%, transparent 70%);
+  filter: blur(8px);
+}
+
+/* Coffee stream */
+.ps-stream {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+.ps-stream-1 {
+  /* Stream sits between the two columns in chapter one. */
+}
+.ps-stream-2 {
+  /* Reversed stream in chapter two. */
+}
+.ps-stream-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 70vh;
+}
+
+/* Storytelling copy */
+.ps-copy {
+  z-index: 3;
+  position: relative;
+}
+.ps-copy-right {
+  /* Copy on the right side of both chapters. */
+}
+
+.ps-heading {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  color: #0e3d29;
+  margin: 0 0 1.5rem 0;
+  letter-spacing: -0.02em;
+}
+
+.ps-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.ps-paragraph {
+  font-family: 'Mina', sans-serif;
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  line-height: 1.65;
+  color: #3a4a42;
+  margin: 0;
+}
+.ps-paragraph:first-child {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  text-transform: uppercase;
+  color: #0e3d29;
+  line-height: 1.1;
+}
+
+.ps-origin {
+  font-family: 'Mina', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #ea8f08;
+  margin: 0 0 0.5rem 0;
+}
+.ps-notes {
+  font-family: 'Mina', sans-serif;
+  font-size: 0.9rem;
+  color: #1a4d2e;
+  margin: 0;
+}
+
+.ps-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #0e3d29;
+  color: #f4f1ea;
+  font-family: 'Mina', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(14, 61, 41, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.ps-cta:hover {
+  transform: translateY(-2px);
+  background: #1a4d2e;
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .ps-stage {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+  .ps-stream {
+    position: relative;
+    min-height: 200px;
+  }
+  .ps-packet-img {
+    width: min(70%, 300px);
+  }
+}
+
+@media (max-width: 640px) {
+  .ps-chapter {
+    min-height: auto;
+    padding: 4rem 0;
+  }
+  .ps-stage {
+    padding: 0 1.25rem;
+  }
+  .ps-heading {
+    font-size: 2rem;
+  }
+  .ps-paragraph:first-child {
+    font-size: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-stream-svg path {
+    stroke-dashoffset: 0 !important;
+  }
+}

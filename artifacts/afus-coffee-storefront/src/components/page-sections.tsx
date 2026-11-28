@@ -12,13 +12,7 @@ import {
   Twitter,
   Wind,
 } from 'lucide-react';
-
-const fadeUp = {
-  initial: { opacity: 0, y: 40 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.6, ease: 'easeOut' as const },
-};
+import { BRAND, fadeUp, fadeLeft, fadeRight, MOTION } from '@/lib/brand';
 
 const FLAVOUR_CARDS = [
   {
@@ -40,9 +34,9 @@ const FLAVOUR_CARDS = [
 
 const NAV_LINKS = [
   { label: 'Home', href: '#top' },
-  { label: 'Flavour', href: '#flavour' },
-  { label: 'Shop', href: '/shop' },
   { label: 'About', href: '#about' },
+  { label: 'Our Coffee', href: '#product-reveal' },
+  { label: 'Shop', href: '#shop' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -66,7 +60,7 @@ export function FlavourSection() {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
+              transition={{ duration: MOTION.duration, delay: index * MOTION.stagger, ease: MOTION.easeOut as const }}
             >
               <div className="w-16 h-16 rounded-full bg-white text-forest flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-white transition-colors duration-300">
                 <card.icon size={32} strokeWidth={1.8} />
@@ -87,43 +81,42 @@ export function FlavourSection() {
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative w-full py-32 bg-white overflow-hidden scroll-mt-10">
+    <section id="about" className="relative w-full py-32 bg-cream overflow-hidden scroll-mt-10">
       <img src="/afus-yirgacheffe.jpg" alt="" aria-hidden="true" className="absolute -top-20 -right-20 w-96 rotate-45 opacity-10 pointer-events-none" />
       <img src="/coffee-ritual.jpg" alt="" aria-hidden="true" className="absolute -bottom-20 -left-20 w-80 -rotate-12 opacity-10 pointer-events-none" />
       <div className="container mx-auto px-8 md:px-24 relative z-10 flex flex-col md:flex-row items-center gap-16">
-        <motion.div className="w-full md:w-1/2" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7, ease: 'easeOut' }}>
+        <motion.div className="w-full md:w-1/2" {...fadeLeft}>
           <span className="cc-eyebrow text-amber">Our Story</span>
           <h2 className="font-condensed font-bold text-forest uppercase leading-[0.9] mb-8 text-6xl md:text-8xl">
             Farm to<br />Cup{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-forest to-lime">Quality</span>
           </h2>
           <p className="text-gray-600 font-mina leading-8 text-lg mb-8 text-justify">
-            Every bag begins on a small farm we know by name. We buy at origin prices that actually reach the
-            people who grew the crop, roast in micro-batches to keep the flavours loud, and deliver within days —
-            never months — of the roast date. Good coffee has a postcode, and we are proud of ours.
+            {BRAND.full} begins on small highland farms we know by name. We buy at
+            origin prices that reach the families who grew the crop, roast in
+            micro-batches to keep the flavours loud, and deliver within days — never
+            months — of the roast date. Good coffee has a postcode, and we are proud
+            of ours.
           </p>
           <div className="flex gap-8">
             <div>
               <div className="text-4xl font-condensed font-bold text-forest">100%</div>
-              <div className="text-xs uppercase tracking-wider text-gray-500 font-mina mt-1">Organic</div>
+              <div className="text-xs uppercase tracking-wider text-gray-500 font-mina mt-1">Highland</div>
             </div>
             <div>
-              <div className="text-4xl font-condensed font-bold text-forest">Fair</div>
-              <div className="text-xs uppercase tracking-wider text-gray-500 font-mina mt-1">Trade</div>
+              <div className="text-4xl font-condensed font-bold text-forest">Micro</div>
+              <div className="text-xs uppercase tracking-wider text-gray-500 font-mina mt-1">Batch Roasted</div>
             </div>
           </div>
         </motion.div>
         <motion.div
           className="relative w-full md:w-1/2 h-[350px] md:h-[500px]"
-          initial={{ opacity: 0, x: 60 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          {...fadeRight}
         >
-          <div className="absolute inset-0 bg-cream rounded-full scale-90 -rotate-6" aria-hidden="true" />
+          <div className="absolute inset-0 bg-white rounded-full scale-90 -rotate-6 shadow-xl" aria-hidden="true" />
           <img
             src="/afus-yirgacheffe.jpg"
-            alt="Bag of Coffee & Co. specialty coffee"
+            alt={`${BRAND.full} specialty coffee`}
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-auto object-cover drop-shadow-2xl hover:scale-105 transition-transform duration-700"
           />
         </motion.div>
@@ -151,13 +144,14 @@ export function ContactSection({ onNotice }: { onNotice: (message: string) => vo
     <section id="contact" className="w-full py-24 bg-cream px-8 md:px-24 scroll-mt-10">
       <div className="container mx-auto">
         <motion.div
-          className="flex flex-col lg:flex-row gap-0 lg:gap-16 overflow-hidden rounded-[3rem] bg-white shadow-2xl"
+          className="flex flex-col lg:flex-row gap-0 lg:gap-16 overflow-visible rounded-[3rem] bg-white shadow-2xl relative"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          transition={{ duration: MOTION.duration, ease: MOTION.easeOut as const }}
         >
-          <div className="w-full lg:w-3/5 p-8 md:p-16">
+          {/* Form side */}
+          <div className="w-full lg:w-3/5 p-8 md:p-16 relative z-10">
             <span className="cc-eyebrow text-forest mb-2">Get In Touch</span>
             <h2 className="font-condensed font-bold text-forest text-4xl md:text-5xl mb-8">We'd Love To Hear From You</h2>
             <form className="space-y-6" onSubmit={handleSubmit}>
@@ -173,7 +167,7 @@ export function ContactSection({ onNotice }: { onNotice: (message: string) => vo
               </div>
               <div>
                 <label className={label} htmlFor="contact-subject">Subject</label>
-                <input id="contact-subject" name="subject" type="text" placeholder="Franchise Inquiry" required className={field} data-testid="input-contact-subject" />
+                <input id="contact-subject" name="subject" type="text" placeholder="Wholesale Inquiry" required className={field} data-testid="input-contact-subject" />
               </div>
               <div>
                 <label className={label} htmlFor="contact-message">Message</label>
@@ -190,21 +184,21 @@ export function ContactSection({ onNotice }: { onNotice: (message: string) => vo
               </button>
             </form>
           </div>
-          <div className="w-full lg:w-2/5 bg-forest p-8 md:p-16 text-white flex flex-col justify-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-lime rounded-full blur-[80px] opacity-20 translate-x-1/2 -translate-y-1/2" aria-hidden="true" />
+          {/* Offset product image side — intentionally asymmetric, overlapping */}
+          <div className="w-full lg:w-2/5 bg-forest relative overflow-visible min-h-[280px]">
             <motion.div
+              className="absolute inset-0 flex flex-col justify-center p-8 md:p-16 text-white"
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
-              className="relative"
+              transition={{ duration: MOTION.duration, delay: 0.15, ease: MOTION.easeOut as const }}
             >
               <h3 className="text-3xl font-condensed font-bold uppercase text-lime mb-10">Contact Info</h3>
-              <div className="space-y-10">
+              <div className="space-y-10 relative z-10">
                 {[
-                  { icon: MapPin, title: 'Visit Us', value: '12 Roastery Lane, Portland, OR 97209' },
-                  { icon: Phone, title: 'Call Us', value: '+1 (503) 555-0142' },
-                  { icon: Mail, title: 'Email Us', value: 'hello@coffeeandco.coffee' },
+                  { icon: MapPin, title: 'Visit Us', value: 'Highland Roastery, Ethiopia' },
+                  { icon: Phone, title: 'Call Us', value: '+251 1 23 45 67' },
+                  { icon: Mail, title: 'Email Us', value: 'hello@afusacoffee.com' },
                 ].map((item) => (
                   <div key={item.title} className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-full bg-white/10 shrink-0 flex items-center justify-center">
@@ -218,6 +212,16 @@ export function ContactSection({ onNotice }: { onNotice: (message: string) => vo
                 ))}
               </div>
             </motion.div>
+            {/* Offset coffee packet image — overlapping the form edge */}
+            <motion.img
+              src={BRAND.packet}
+              alt={`${BRAND.full} coffee packet`}
+              className="hidden lg:block absolute -left-20 -bottom-16 w-64 h-auto object-contain drop-shadow-2xl pointer-events-none z-20"
+              initial={{ opacity: 0, y: 60, rotate: -8 }}
+              whileInView={{ opacity: 1, y: 0, rotate: -4 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: MOTION.duration + 0.2, ease: MOTION.easeOut as const }}
+            />
           </div>
         </motion.div>
       </div>
@@ -231,11 +235,12 @@ export function Footer({ onNotice }: { onNotice: (message: string) => void }) {
       <div className="container mx-auto px-8 md:px-24">
         <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
           <div className="md:w-1/3">
-            <a href="#top" className="font-condensed font-bold text-5xl uppercase tracking-tight inline-block mb-6 hover:scale-105 transition-transform" data-testid="link-footer-brand">
-              Coffee<span className="text-lime">&amp;</span>Co.
+            <a href="#top" className="inline-flex items-center gap-3 mb-6 hover:scale-105 transition-transform" data-testid="link-footer-brand">
+              <img src={BRAND.logo} alt={`${BRAND.full} logo`} className="h-10 w-auto object-contain" />
             </a>
             <p className="text-white/60 font-mina text-sm leading-relaxed max-w-xs">
-              Small-batch specialty coffee, roasted with care and shared with you. Good coffee has a postcode — ours is 97209.
+              {BRAND.tagline} Small-batch specialty coffee from the Ethiopian
+              highlands, roasted with care and shared with you.
             </p>
           </div>
           <div className="flex gap-12">
@@ -254,9 +259,9 @@ export function Footer({ onNotice }: { onNotice: (message: string) => void }) {
             <div>
               <h4 className="font-condensed font-bold text-lg uppercase tracking-wider mb-6 text-lime">Contact</h4>
               <ul className="space-y-4 text-sm font-mina text-white/70">
-                <li>hello@coffeeandco.coffee</li>
-                <li>+1 (503) 555-0142</li>
-                <li>12 Roastery Lane<br />Portland, OR 97209</li>
+                <li>hello@afusacoffee.com</li>
+                <li>+251 1 23 45 67</li>
+                <li>Highland Roastery<br />Ethiopia</li>
               </ul>
             </div>
           </div>
@@ -301,7 +306,7 @@ export function Footer({ onNotice }: { onNotice: (message: string) => void }) {
           </div>
         </div>
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-mina text-white/40 gap-4">
-          <span>© {new Date().getFullYear()} Coffee &amp; Co. · All rights reserved</span>
+          <span>© {new Date().getFullYear()} {BRAND.full} · All rights reserved</span>
           <div className="flex gap-8">
             <a href="#footer" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="#footer" className="hover:text-white transition-colors">Terms of Service</a>
