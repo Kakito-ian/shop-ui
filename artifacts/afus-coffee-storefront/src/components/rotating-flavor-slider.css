@@ -34,27 +34,24 @@
   pointer-events: none;
 }
 
-.rfs-origin {
+/* Full-page per-slide background — oversized so the scroll-linked rotation
+   never exposes edges. Crossfades with the same position value as the wheel. */
+.rfs-bg {
   position: absolute;
-  z-index: 2;
-  top: calc(var(--u) * 3.1);
-  left: 5%;
-  right: 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  font: 500 9px/1.6 var(--font-mono);
-  letter-spacing: .11em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, .2);
+  inset: -16%;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
 }
-
-.rfs-origin strong {
-  border: 1px solid rgba(255, 250, 240, .46);
-  border-radius: 999px;
-  padding: 7px 11px;
-  font: inherit;
+.rfs-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.48) saturate(1.12) contrast(1.03);
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .rfs-copy {
@@ -126,41 +123,128 @@
   user-select: none;
 }
 
-.rfs-ring {
+.rfs-decor {
   position: absolute;
+  top: calc(var(--u) * -4);
+  width: calc(var(--u) * 21);
+  height: calc(var(--u) * 21);
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: opacity, transform;
   z-index: 1;
-  left: calc(var(--u) * -42);
-  top: calc(var(--u) * -42);
-  width: calc(var(--u) * 84);
-  height: calc(var(--u) * 84);
-  overflow: visible;
+}
+
+.rfs-decor-left { left: calc(var(--u) * -4); }
+.rfs-decor-right { right: calc(var(--u) * -4); }
+
+.rfs-decor-slot {
+  display: contents;
+}
+
+/* Vertical slide rail — far-left navigation */
+.rfs-rail {
+  position: absolute;
+  z-index: 3;
+  left: max(20px, env(safe-area-inset-left, 12px));
+  top: 50%;
+  transform: translateY(-50%);
+  height: min(52svh, 460px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 13px 0 13px 14px;
+}
+.rfs-rail-line {
+  position: absolute;
+  left: 4px;
+  top: 4%;
+  bottom: 4%;
+  width: 1px;
+  background: rgba(255, 250, 240, .32);
+}
+.rfs-rail-marker {
+  position: absolute;
+  left: 0;
+  top: calc(26px + var(--rail-pos, 0) * (100% - 52px));
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 0 0 4px rgba(255, 250, 240, .18);
+  transition: top .45s cubic-bezier(.22, 1, .36, 1);
+}
+.rfs-rail-item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 10px/1.4 var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: left;
+}
+.rfs-rail-num {
+  min-width: 22px;
+  color: rgba(255, 250, 240, .55);
+  transition: color .25s ease;
+}
+.rfs-rail-name {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .25s ease, transform .25s ease;
+  white-space: nowrap;
+}
+.rfs-rail-item.is-active .rfs-rail-num {
+  color: #fffaf0;
+  font-weight: 700;
+}
+.rfs-rail-item.is-active .rfs-rail-name {
+  opacity: .92;
+  transform: translateX(0);
+}
+.rfs-rail-item:hover .rfs-rail-num {
   color: #fffaf0;
 }
-
-.rfs-ring-label {
-  fill: currentColor;
-  font: 500 4.3px var(--font-mono);
-  letter-spacing: .1em;
-  cursor: pointer;
-  pointer-events: visiblePainted;
-  transition: fill .18s ease;
+.rfs-rail-item:focus-visible {
+  outline: 2px solid #fffaf0;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.rfs-ring-label:hover,
-.rfs-ring-label.is-active {
-  fill: #fff;
+.rfs-tagline {
+  margin: 14px 0 0;
+  font: 500 clamp(15px, 1.6vw, 21px)/1.35 var(--font-serif);
+  letter-spacing: .01em;
+  opacity: .95;
 }
-
-.rfs-ring-label:focus-visible {
-  outline: none;
-  text-decoration: underline;
-  text-decoration-thickness: .55px;
-  text-underline-offset: 1px;
+.rfs-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 22px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #fffaf0;
+  color: #253c32;
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+  transition: transform .2s ease, background-color .2s ease;
 }
-
-.rfs-dot {
-  transform-box: view-box;
-  transform-origin: 0 0;
+.rfs-cta:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}
+.rfs-cta:focus-visible {
+  outline: 2px solid #fffaf0;
+  outline-offset: 3px;
 }
 
 .rfs-nav {
@@ -208,6 +292,65 @@
   white-space: nowrap;
 }
 
+/* Static clip wrapper — does NOT rotate. Its conic-gradient mask hides a
+   ~44° wedge centred on 12 o'clock, so rim text (and leaves) disappear as
+   they rotate through the top and re-enter from 6 o'clock. */
+.rfs-wheel-clip {
+  position: absolute;
+  left: calc(var(--wheel-half, calc(var(--u) * 23)) * -1);
+  top: calc(var(--wheel-half, calc(var(--u) * 23)) * -1);
+  width: var(--wheel-size, calc(var(--u) * 46));
+  height: var(--wheel-size, calc(var(--u) * 46));
+  pointer-events: none;
+  -webkit-mask-image: conic-gradient(from -22deg at 50% 50%, transparent 0deg 44deg, #000 44deg 360deg);
+  mask-image: conic-gradient(from -22deg at 50% 50%, transparent 0deg 44deg, #000 44deg 360deg);
+}
+
+/* Wheel ornament — overlays the wheel box (same size/center) without being
+   clipped by .rfs-wheel's overflow:hidden. Counter-rotates per slide in
+   apply() so rim text enters at 6 o'clock and exits through the top wedge. */
+.rfs-wheel-ornament {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+/* Circular rim text — left-side arc, top kept clear (see RING_ARC). */
+.rfs-ring-text {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rfs-ring-text-path {
+  font: 700 5px 'Mina', sans-serif;
+  letter-spacing: .28em;
+  fill: #f4f1ea;
+  paint-order: stroke;
+  stroke: rgba(12, 32, 22, .55);
+  stroke-width: .9;
+}
+
+/* Leaf pairs hanging OUTSIDE the wheel at the bottom, in the 8→6 o'clock
+   zone. Pair A/B cluster lower-left fanning one way; pair C/D mirror them
+   toward bottom-centre so they don't stack. */
+.rfs-leaf {
+  position: absolute;
+  bottom: -9%;
+  width: 30%;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(8, 24, 16, .35));
+  -webkit-user-drag: none;
+}
+.rfs-leaf-a { left: 30%; transform: rotate(-17deg); }
+.rfs-leaf-b { left: 38%; transform: scaleX(-1) rotate(15deg); }
+.rfs-leaf-c { left: 46%; transform: rotate(15deg); }
+.rfs-leaf-d { left: 54%; transform: scaleX(-1) rotate(-17deg); }
+
 @media (min-width: 641px) and (max-width: 1023px) {
   .rfs-stage {
     --u: min(1.1cqw, 1.5cqh);
@@ -226,25 +369,14 @@
     top: calc(100% + var(--u) * 1.4);
   }
 
-  .rfs-ring-label {
-    font-size: 4.8px;
+  .rfs-rail-name {
+    display: none;
   }
 }
 
 @media (max-width: 640px) {
   .rfs-stage {
     --u: min(1.25cqw, 1.2cqh);
-  }
-
-  .rfs-origin {
-    top: max(22px, calc(env(safe-area-inset-top, 0px) + 12px));
-    left: 18px;
-    right: 18px;
-    font-size: 8px;
-  }
-
-  .rfs-origin strong {
-    padding: 6px 8px;
   }
 
   .rfs-copy {
@@ -267,11 +399,6 @@
     top: calc(100% + var(--u) * 1.4);
   }
 
-  .rfs-ring-label {
-    font-size: 5px;
-    letter-spacing: .12em;
-  }
-
   .rfs-nav {
     bottom: max(18px, env(safe-area-inset-bottom, 12px));
     width: 48px;
@@ -287,6 +414,45 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .rfs-rail {
+    left: 50%;
+    top: auto;
+    bottom: max(14px, env(safe-area-inset-bottom, 10px));
+    transform: translateX(-50%);
+    height: auto;
+    width: min(72vw, 300px);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 0 0;
+  }
+  .rfs-rail-line {
+    left: 4%;
+    right: 4%;
+    top: 50%;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  .rfs-rail-marker {
+    top: 50%;
+    left: calc(var(--rail-pos, 0) * (100% - 18px) + 9px);
+    transform: translate(-50%, -50%);
+    transition: left .45s cubic-bezier(.22, 1, .36, 1);
+  }
+  .rfs-rail-item {
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 2px;
+  }
+  .rfs-rail-name {
+    display: none;
+  }
+}
+
 @media (max-width: 380px) {
   .rfs-title {
     font-size: 30px;
@@ -297,9 +463,6 @@
     font-size: 11px;
   }
 
-  .rfs-origin {
-    font-size: 7px;
-  }
 }
 
 @media (max-width: 900px) and (max-height: 500px) {
@@ -323,7 +486,7 @@
 @media (prefers-reduced-motion: reduce) {
   .rfs-root,
   .rfs-nav,
-  .rfs-ring-label {
+  .rfs-rail-marker {
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
